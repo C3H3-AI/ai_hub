@@ -323,9 +323,13 @@ class AIHubSTTEntity(SpeechToTextEntity, AIHubEntityBase):
         return audio_data
 
     def _validate_model(self) -> str:
-        """Validate and return the STT model."""
-        model = self.options.get("model", STT_DEFAULT_MODEL)
-        if model not in SILICONFLOW_STT_MODELS:
+        """Validate and return the STT model.
+
+        Allow custom model names (e.g. an OpenAI-compatible gateway such as
+        wild-work); only reject an empty value.
+        """
+        model = (self.options.get("model") or STT_DEFAULT_MODEL).strip()
+        if not model:
             raise HomeAssistantError(
                 translation_domain=DOMAIN,
                 translation_key="stt_unsupported_model",

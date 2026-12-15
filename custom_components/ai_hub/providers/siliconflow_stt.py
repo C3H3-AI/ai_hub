@@ -177,9 +177,9 @@ class SiliconFlowSTTProvider(STTProvider):
         return SILICONFLOW_STT_MODELS
 
     def _get_model(self) -> str:
-        """Get the model to use."""
-        model = self.config.model
-        if model and model in SILICONFLOW_STT_MODELS:
+        """Get the model to use (allow custom model names)."""
+        model = (self.config.model or "").strip()
+        if model:
             return model
         return DEFAULT_MODEL
 

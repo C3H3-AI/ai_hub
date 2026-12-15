@@ -299,7 +299,7 @@ def _build_stt_schema(options: Mapping[str, Any]) -> dict[Any, Any]:
             CONF_STT_MODEL,
             default=options.get(CONF_STT_MODEL, RECOMMENDED_STT_MODEL),
             description={"suggested_value": options.get(CONF_STT_MODEL)},
-        ): SelectSelector(SelectSelectorConfig(options=SILICONFLOW_STT_MODELS, mode=SelectSelectorMode.DROPDOWN)),
+        ): SelectSelector(SelectSelectorConfig(options=SILICONFLOW_STT_MODELS, mode=SelectSelectorMode.DROPDOWN, custom_value=True)),
         vol.Optional(
             CONF_STT_URL,
             default=options.get(CONF_STT_URL, SILICONFLOW_ASR_URL),
